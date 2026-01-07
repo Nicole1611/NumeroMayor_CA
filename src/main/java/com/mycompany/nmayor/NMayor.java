@@ -15,7 +15,7 @@ public class NMayor {
          int repeticiones = 40;
         int resultado = 0;
 
-        // -------- Math.max --------
+        //ALGORITMO A - Math.max 
         long inicioMath = System.nanoTime();
 
         for (int i = 0; i < repeticiones; i++) {
@@ -25,7 +25,7 @@ public class NMayor {
         long finMath = System.nanoTime();
         long tiempoMath = finMath - inicioMath;
 
-        // -------- if-else --------
+        //ALGORITMO B - if-else
         long inicioIf = System.nanoTime();
 
         for (int i = 0; i < repeticiones; i++) {
