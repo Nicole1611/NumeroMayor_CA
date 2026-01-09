@@ -12,39 +12,47 @@ public class NMayor {
 
     public static void main(String[] args) {
 
-         int repeticiones = 40;
+         int repeticiones = 10;
         int resultado = 0;
 
         //ALGORITMO A - Math.max 
-        long inicioMath = System.nanoTime();
-
+        System.out.println("Numero a: 9 , Numero b: 5");
+        System.out.println("Repeticiones: " + repeticiones);
+        
+        long sumaM = 0;
         for (int i = 0; i < repeticiones; i++) {
-            resultado = A(2, 4);
+             long inicioMath = System.nanoTime();
+            resultado = A(9, 5);
+            long finMath = System.nanoTime();
+            long tiempoMath = finMath - inicioMath;
+            sumaM = sumaM + tiempoMath;
+            System.out.println("Repeticion " + (i + 1) + ": " + tiempoMath + " ns");
         }
-
-        long finMath = System.nanoTime();
-        long tiempoMath = finMath - inicioMath;
+        long promedioM = sumaM / repeticiones;
+        System.out.println("Numero mayor: " + resultado);
+        System.out.println("Suma: " + sumaM);
+        System.out.println("Promedio: " + promedioM + " ns");
+        System.out.println("");
 
         //ALGORITMO B - if-else
-        long inicioIf = System.nanoTime();
-
+        System.out.println("Numero a: 9, Numero b: 5");
+        System.out.println("Repeticiones: " + repeticiones);
+        
+        
+        long sumaIf = 0;
         for (int i = 0; i < repeticiones; i++) {
-            resultado = B(2, 4);
+            long inicioIf = System.nanoTime();
+            resultado = B(9, 5);
+            long finIf = System.nanoTime();
+            long tiempoIf = finIf - inicioIf;
+            sumaIf = sumaIf + tiempoIf; 
+            System.out.println("Repeticion " + (i + 1) + ": " + tiempoIf + " ns");
         }
-
-        long finIf = System.nanoTime();
-        long tiempoIf = finIf - inicioIf;
-
-
-        System.out.println("Numero a = 2, Numero b = 4");
+        long promedioIf = sumaIf / repeticiones;
+         
         System.out.println("Numero mayor: " + resultado);
-        System.out.println("Repeticiones: 80");
-        System.out.println("Tiempo Math.max: " + tiempoMath + " ns");
-        System.out.println("");
-         System.out.println("Numero a = 2, Numero b = 4");
-        System.out.println("Numero mayor: " + resultado);
-        System.out.println("Repeticiones: 40");
-        System.out.println("Tiempo if-else: " + tiempoIf + " ns");
+        System.out.println("Suma: " + sumaIf);
+        System.out.println("Promedio: " + promedioIf + " ns");
     }
 
     public static int A(int a, int b) {
